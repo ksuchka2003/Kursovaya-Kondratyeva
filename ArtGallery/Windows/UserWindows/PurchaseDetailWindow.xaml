@@ -1,0 +1,94 @@
+﻿<Window x:Class="ArtGallery.Windows.UserWindows.PurchaseDetailWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Детали покупки - Art Gallery" 
+        Height="500" Width="600"
+        WindowStartupLocation="CenterOwner"
+        Background="#1a1a1a"
+        ResizeMode="NoResize">
+
+    <Window.Resources>
+        <Style TargetType="TextBlock" x:Key="TextStyle">
+            <Setter Property="Foreground" Value="#e0e0e0"/>
+            <Setter Property="FontFamily" Value="Georgia"/>
+            <Setter Property="Margin" Value="0,0,0,5"/>
+        </Style>
+
+        <Style TargetType="TextBlock" x:Key="HeaderTextStyle" BasedOn="{StaticResource TextStyle}">
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Margin" Value="0,10,0,5"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <TextBlock Text="ДЕТАЛИ ПОКУПКИ" 
+                   Style="{StaticResource TextStyle}" 
+                   FontSize="18" FontWeight="Bold"
+                   Margin="0,0,0,20"/>
+
+        <!-- Информация о покупке -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <TextBlock Text="Информация о картине:" Style="{StaticResource HeaderTextStyle}"/>
+
+                <TextBlock x:Name="ArtworkTitleText" Style="{StaticResource TextStyle}"/>
+                <TextBlock x:Name="ArtistNameText" Style="{StaticResource TextStyle}" Foreground="#8c6d46"/>
+                <TextBlock x:Name="ArtworkYearText" Style="{StaticResource TextStyle}"/>
+
+                <TextBlock Text="Финансовая информация:" Style="{StaticResource HeaderTextStyle}"/>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="Цена продажи:" Style="{StaticResource TextStyle}" Grid.Row="0" Grid.Column="0"/>
+                    <TextBlock x:Name="SalePriceText" Style="{StaticResource TextStyle}" Grid.Row="0" Grid.Column="1" HorizontalAlignment="Right"/>
+
+                    <TextBlock Text="Комиссия платформы:" Style="{StaticResource TextStyle}" Grid.Row="1" Grid.Column="0"/>
+                    <TextBlock x:Name="CommissionText" Style="{StaticResource TextStyle}" Grid.Row="1" Grid.Column="1" HorizontalAlignment="Right"/>
+
+                    <TextBlock Text="Итоговая сумма:" Style="{StaticResource TextStyle}" Grid.Row="2" Grid.Column="0" FontWeight="Bold"/>
+                    <TextBlock x:Name="FinalAmountText" Style="{StaticResource TextStyle}" Grid.Row="2" Grid.Column="1" HorizontalAlignment="Right" FontWeight="Bold" Foreground="#8c6d46"/>
+
+                    <Rectangle Height="1" Fill="#555" Margin="0,10,0,10" Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2"/>
+                </Grid>
+
+                <TextBlock Text="Информация о платеже:" Style="{StaticResource HeaderTextStyle}"/>
+
+                <TextBlock x:Name="PaymentMethodText" Style="{StaticResource TextStyle}"/>
+                <TextBlock x:Name="PaymentStatusText" Style="{StaticResource TextStyle}"/>
+                <TextBlock x:Name="PurchaseDateText" Style="{StaticResource TextStyle}"/>
+                <TextBlock x:Name="CompletionDateText" Style="{StaticResource TextStyle}"/>
+
+                <TextBlock Text="Информация о художнике:" Style="{StaticResource HeaderTextStyle}"/>
+
+                <TextBlock x:Name="ArtistInfoText" Style="{StaticResource TextStyle}"/>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Кнопка закрытия -->
+        <Button Grid.Row="2" Content="Закрыть" 
+                 
+                HorizontalAlignment="Right" Margin="0,20,0,0"
+                Click="CloseButton_Click"/>
+    </Grid>
+</Window>

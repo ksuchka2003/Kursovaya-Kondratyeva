@@ -1,0 +1,170 @@
+﻿<Window x:Class="ArtGallery.Windows.Main.ExhibitionDetailWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Выставка" Height="800" Width="1200" WindowStartupLocation="CenterScreen"
+        Background="#1a1a1a">
+
+    <Window.Resources>
+        <Style TargetType="TextBlock">
+            <Setter Property="Margin" Value="0,2"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="Foreground" Value="#e0e0e0"/>
+        </Style>
+        <Style TargetType="Label">
+            <Setter Property="Margin" Value="0,15,0,5"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="#ffffff"/>
+            <Setter Property="FontSize" Value="14"/>
+        </Style>
+        <Style TargetType="Button" x:Key="TicketButton">
+            <Setter Property="Background" Value="#8c6d46"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="15,8"/>
+            <Setter Property="FontFamily" Value="Georgia"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Margin" Value="10"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="2*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Левая часть с изображением и информацией -->
+        <Border Grid.Column="0" Background="#2a2a2a" Margin="10" CornerRadius="5">
+            <Viewbox Stretch="Uniform" StretchDirection="DownOnly" MaxHeight="600">
+                <StackPanel>
+                <Label Content="Обложка выставки" HorizontalAlignment="Center" Foreground="#cccccc"/>
+                    <Border BorderBrush="#444" BorderThickness="1" Margin="10" CornerRadius="3">
+                        <Image x:Name="CoverImage" Margin="5" Stretch="UniformToFill" Source="/Pictures/Системки/default.png" 
+        HorizontalAlignment="Center" VerticalAlignment="Top"/>
+                    </Border>
+
+
+                    <!-- Блок с информацией о выставке -->
+                <Border Background="#3a3a3a" Margin="10" Padding="10" CornerRadius="5">
+                    <StackPanel>
+                        <TextBlock Text="Даты проведения" FontWeight="Bold" HorizontalAlignment="Center"/>
+                        <TextBlock x:Name="DatesText" FontSize="14" HorizontalAlignment="Center" 
+                                  Foreground="#ffd700" Margin="0,5,0,0"/>
+
+                        <Separator Margin="0,10,0,5" Background="#555"/>
+
+                        <TextBlock Text="Место проведения" FontWeight="Bold" HorizontalAlignment="Center"/>
+                        <TextBlock x:Name="LocationText" FontSize="12" HorizontalAlignment="Center" 
+                                  Foreground="#cccccc" Margin="0,5,0,0"/>
+
+                        <TextBlock x:Name="VirtualText" FontSize="12" HorizontalAlignment="Center" 
+                                  Foreground="#8888ff" Margin="0,5,0,0" FontStyle="Italic"/>
+
+                        <Separator Margin="0,10,0,5" Background="#555"/>
+
+                        <TextBlock Text="Билеты" FontWeight="Bold" HorizontalAlignment="Center"/>
+                        <TextBlock x:Name="TicketPriceText" FontSize="14" HorizontalAlignment="Center" 
+                                  Foreground="#ffd700" Margin="0,5,0,0"/>
+
+                        <TextBlock x:Name="MaxVisitorsText" FontSize="12" HorizontalAlignment="Center" 
+                                  Foreground="#cccccc" Margin="0,5,0,0"/>
+
+                        <TextBlock x:Name="PublishedStatusText" FontSize="12" HorizontalAlignment="Center" 
+                                  Foreground="#88ff88" Margin="0,10,0,0" FontWeight="Bold"/>
+
+                        <!-- Кнопка покупки билета -->
+                        <Button x:Name="BuyTicketButton" Content="КУПИТЬ БИЛЕТ" 
+                                Style="{StaticResource TicketButton}"
+                                Click="BuyTicketButton_Click"
+                                Visibility="Collapsed"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+            </Viewbox>
+        </Border>
+
+        <!-- Правая часть с детальной информацией -->
+        <ScrollViewer Grid.Column="1" Margin="10,10,10,10">
+            <StackPanel>
+                <!-- Остальное содержимое без изменений -->
+                <TextBlock x:Name="TitleText" FontSize="28" FontWeight="Bold" Foreground="#ffffff"/>
+                <TextBlock x:Name="ExpertText" FontSize="18" FontStyle="Italic" Foreground="#cccccc"/>
+
+                <Label Content="Краткое описание"/>
+                <Border Background="#2a2a2a" Margin="0,5" Padding="10" CornerRadius="5">
+                    <TextBlock x:Name="ShortDescriptionText" TextWrapping="Wrap" TextAlignment="Justify"
+                              FontSize="14" FontStyle="Italic"/>
+                </Border>
+
+                <Label Content="Полное описание"/>
+                <Border Background="#2a2a2a" Margin="0,5" Padding="10" CornerRadius="5">
+                    <TextBlock x:Name="DescriptionText" TextWrapping="Wrap" TextAlignment="Justify"
+                              LineHeight="1.5"/>
+                </Border>
+
+                <Label Content="Организатор выставки"/>
+                <Border Background="#2a2a2a" Margin="0,5" Padding="10" CornerRadius="5" MouseLeftButtonUp="ExpertCard_MouseLeftButtonUp" >
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Border CornerRadius="3" Margin="0,0,10,0">
+                            <Image x:Name="ExpertImage" Width="80" Height="80" Stretch="UniformToFill"/>
+                        </Border>
+                        <StackPanel Grid.Column="1">
+                            <TextBlock x:Name="ExpertNameText" FontWeight="Bold"/>
+                            <TextBlock x:Name="ExpertSpecializationText" Foreground="#cccccc"/>
+                            <TextBlock x:Name="ExpertExperienceText" Foreground="#aaaaaa"/>
+                            <TextBlock x:Name="ExpertBioText" TextWrapping="Wrap" Margin="0,5,0,0"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <Label Content="Экспонаты выставки"/>
+                <Border Background="#2a2a2a" Margin="0,5" Padding="10" CornerRadius="5">
+                    <Grid>
+                        <ItemsControl x:Name="ArtworksItemsControl">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel Orientation="Horizontal"/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Width="120" Height="150" Background="#3a3a3a" CornerRadius="5" 
+                                            Margin="5" Padding="0" Cursor="Hand"
+                                            MouseDown="ArtworkBlock_MouseDown">
+                                        <StackPanel>
+                                            <Border Height="80" CornerRadius="3,3,0,0">
+                                                <Image x:Name="ArtworkThumbnail" Stretch="UniformToFill" 
+                                                       Loaded="ArtworkThumbnail_Loaded"/>
+                                            </Border>
+                                            <StackPanel Margin="5">
+                                                <TextBlock Text="{Binding Title}" FontSize="10" FontWeight="Bold" 
+                                                           Foreground="White" TextWrapping="Wrap" MaxHeight="30"
+                                                           TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Text="{Binding Artist.FullName}" FontSize="9" 
+                                                           Foreground="#888" Margin="0,2,0,0"/>
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <TextBlock x:Name="NoArtworksText" Text="На выставке пока нет экспонатов" 
+                                   HorizontalAlignment="Center" VerticalAlignment="Center" 
+                                   Margin="0,20" Visibility="Collapsed"
+                                   Foreground="#aaaaaa" FontStyle="Italic"/>
+                    </Grid>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>
